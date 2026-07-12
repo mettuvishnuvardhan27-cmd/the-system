@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>THE SYSTEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <p>THE</p>
+            <h1>SYSTEM</h1>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard" title="Dashboard">⌂ <span>Dashboard</span></button>
+          <button class="nav-item" data-view="training" title="Training">⚔ <span>Training</span></button>
+          <button class="nav-item" data-view="diet" title="Diet">◈ <span>Diet</span></button>
+          <button class="nav-item" data-view="prs" title="Personal records">▲ <span>PRs</span></button>
+          <button class="nav-item" data-view="quests" title="Quests">☑ <span>Quests</span></button>
+          <button class="nav-item" data-view="settings" title="Settings">⚙ <span>Settings</span></button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Supabase Hunter Core</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Solo protocol online</p>
+            <h2 id="view-title">Dashboard</h2>
+          </div>
+          <div class="date-chip" id="today-chip"></div>
+        </header>
+
+        <section id="auth-gate" class="onboarding hidden">
+          <div class="onboarding-hero">
+            <div class="rank-sigil">?</div>
+            <p class="eyebrow">Identity verification required</p>
+            <h2>Enter The System</h2>
+            <p class="muted">Sign in to sync your hunter profile across devices, or create a new hunter account.</p>
+          </div>
+          <form id="auth-form" class="panel form-grid">
+            <label class="span-2">Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+            <label class="span-2">Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters" /></label>
+            <div class="button-row span-2">
+              <button class="primary" type="submit" id="signin-btn">Sign In</button>
+              <button class="secondary" type="button" id="signup-btn">Create Account</button>
+            </div>
+            <p class="muted span-2" id="auth-error" style="color:#ff6370; display:none;"></p>
+          </form>
+        </section>
+
+        <section id="onboarding" class="onboarding hidden">
+          <div class="onboarding-hero">
+            <div class="rank-sigil">E</div>
+            <p class="eyebrow">First synchronization required</p>
+            <h2>Create Your Hunter Profile</h2>
+            <p class="muted">Set your current stats once. The System will calculate targets, assign rank E, and start rotating your training plan.</p>
+          </div>
+          <form id="profile-form" class="panel form-grid">
+            <label>Hunter name<input name="name" required placeholder="Vishnu" /></label>
+            <label>Weight (kg)<input name="weightKg" required type="number" min="30" max="250" step="0.1" /></label>
+            <label>Height (cm)<input name="heightCm" required type="number" min="120" max="230" step="1" /></label>
+            <label>Age<input name="age" required type="number" min="12" max="100" step="1" /></label>
+            <label>Sex<select name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+            <label>Activity level<select name="activityLevel"><option value="sedentary">Sedentary</option><option value="light">Light activity</option><option value="moderate">Moderate</option><option value="very">Very active</option></select></label>
+            <label>Goal<select name="goal"><option value="cut">Cut</option><option value="maintain">Maintain</option><option value="bulk">Bulk</option></select></label>
+            <label>Training split<select name="split"><option value="ppl">Push / Pull / Legs</option><option value="upperlower">Upper / Lower</option><option value="fullbody">Full body</option></select></label>
+            <button class="primary span-2" type="submit">Initialize Hunter</button>
+          </form>
+        </section>
+
+        <section id="dashboard" class="view active"></section>
+        <section id="training" class="view"></section>
+        <section id="diet" class="view"></section>
+        <section id="prs" class="view"></section>
+        <section id="quests" class="view"></section>
+        <section id="settings" class="view"></section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="level-modal" class="modal hidden">
+      <div class="modal-card">
+        <p class="eyebrow">Level up detected</p>
+        <h2 id="level-title">Hunter Level Increased</h2>
+        <button class="primary" id="close-modal">Continue</button>
+      </div>
+    </div>
+    <script>
+      window.__systemBootError = function (message) {
+        const dashboard = document.getElementById("dashboard");
+        if (!dashboard) return;
+        dashboard.classList.remove("hidden");
+        dashboard.innerHTML = '<div class="panel"><h3>System Startup Error</h3><p class="muted">' + String(message) + '</p></div>';
+      };
+      window.addEventListener("error", (event) => window.__systemBootError(event.message || "Startup error"));
+      window.addEventListener("unhandledrejection", (event) => {
+        const reason = event.reason || {};
+        window.__systemBootError(reason.message || reason.details || reason.hint || JSON.stringify(reason) || "Startup request failed");
+      });
+    </script>
+    <script type="module" src="./app.js?v=20260712-6"></script>
+  </body>
+</html>

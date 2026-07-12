@@ -1,0 +1,61 @@
+<!--
+  AUTH VIEW SNIPPET
+  Drop this <section> into index.html, right before #onboarding.
+  It should show when there's no logged-in user; hide it (and everything else) otherwise.
+  Wire the two buttons to signUp()/signIn() from auth.js.
+-->
+<section id="auth-gate" class="onboarding">
+  <div class="onboarding-hero">
+    <div class="rank-sigil">?</div>
+    <p class="eyebrow">Identity verification required</p>
+    <h2>Enter The System</h2>
+    <p class="muted">Sign in to sync your hunter profile across devices, or create a new hunter account.</p>
+  </div>
+  <form id="auth-form" class="panel form-grid">
+    <label class="span-2">Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+    <label class="span-2">Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters" /></label>
+    <div class="button-row span-2">
+      <button class="primary" type="submit" id="signin-btn">Sign In</button>
+      <button class="secondary" type="button" id="signup-btn">Create Account</button>
+    </div>
+    <p class="muted span-2" id="auth-error" style="color:#e0555a; display:none;"></p>
+  </form>
+</section>
+
+<script type="module">
+  import { signIn, signUp, onAuthChange } from "./auth.js";
+
+  const form = document.getElementById("auth-form");
+  const errorEl = document.getElementById("auth-error");
+  let mode = "signin";
+
+  document.getElementById("signup-btn").addEventListener("click", () => {
+    mode = "signup";
+    form.requestSubmit();
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorEl.style.display = "none";
+    const email = form.email.value.trim();
+    const password = form.password.value;
+    try {
+      if (mode === "signup") {
+        await signUp(email, password);
+      } else {
+        await signIn(email, password);
+      }
+      // onAuthChange (wired in app.js) will handle showing the app / onboarding
+    } catch (err) {
+      errorEl.textContent = err.message || "Something went wrong. Try again.";
+      errorEl.style.display = "block";
+    }
+    mode = "signin"; // reset default back to sign-in for next submit via Enter key
+  });
+
+  // Example of what app.js should do with this:
+  // onAuthChange((user) => {
+  //   document.getElementById("auth-gate").classList.toggle("hidden", Boolean(user));
+  //   if (user) { loadHunterFromSupabase(user.id); }
+  // });
+</script>
